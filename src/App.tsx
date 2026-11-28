@@ -1,5 +1,10 @@
 
 import { useState } from "react";
+import {
+  BookOpen,
+  MessageSquareText,
+  Sparkles,
+} from "lucide-react";
 import DocumentsPage from "./pages/DocumentsPage";
 import ChatPage from "./pages/ChatPage";
 
@@ -14,7 +19,9 @@ export default function App() {
       {/* SIDEBAR */}
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <div className="brand-icon">M</div>
+          <div className="brand-icon">
+            <Sparkles size={20} strokeWidth={1.8} />
+          </div>
 
           <div>
             <h2>MediRAG</h2>
@@ -39,7 +46,9 @@ export default function App() {
               setActivePage("documents")
             }
           >
-            <span className="nav-icon">▤</span>
+            <span className="nav-icon">
+              <BookOpen size={18} strokeWidth={1.8} />
+            </span>
             <span>Documents</span>
           </button>
 
@@ -55,7 +64,9 @@ export default function App() {
               setActivePage("ai-chat")
             }
           >
-            <span className="nav-icon">✦</span>
+            <span className="nav-icon">
+              <MessageSquareText size={18} strokeWidth={1.8} />
+            </span>
             <span>AI Chat</span>
           </button>
         </nav>

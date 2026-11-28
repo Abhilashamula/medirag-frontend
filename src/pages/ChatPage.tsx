@@ -6,6 +6,14 @@ import {
 } from "react";
 
 import type { KeyboardEvent } from "react";
+import {
+  ArrowUp,
+  BookOpen,
+  FileText,
+  Plus,
+  RefreshCw,
+  Sparkles,
+} from "lucide-react";
 
 import {
   sendChatMessage,
@@ -40,6 +48,59 @@ const generalSuggestions = [
   "How does semantic search work?",
   "What can you help me with?",
 ];
+
+function AssistantText({ content }: { content: string }) {
+  const lines = content.replace(/\r/g, "").split("\n");
+  const elements: JSX.Element[] = [];
+  let listItems: string[] = [];
+  let paragraph: string[] = [];
+
+  const flushParagraph = (key: string) => {
+    if (paragraph.length === 0) return;
+    elements.push(
+      <p className="medirag-response-paragraph" key={key}>
+        {paragraph.join(" ").trim()}
+      </p>
+    );
+    paragraph = [];
+  };
+
+  const flushList = (key: string) => {
+    if (listItems.length === 0) return;
+    elements.push(
+      <ul className="medirag-response-list" key={key}>
+        {listItems.map((item, index) => (
+          <li key={`${key}-${index}`}>{item}</li>
+        ))}
+      </ul>
+    );
+    listItems = [];
+  };
+
+  lines.forEach((rawLine, index) => {
+    const line = rawLine.trim();
+
+    if (!line) {
+      flushParagraph(`p-${index}`);
+      flushList(`l-${index}`);
+      return;
+    }
+
+    if (line.startsWith("- ") || line.startsWith("* ")) {
+      flushParagraph(`p-before-list-${index}`);
+      listItems.push(line.slice(2).trim());
+      return;
+    }
+
+    flushList(`l-before-${index}`);
+    paragraph.push(line.replace(/^#+\s*/, ""));
+  });
+
+  flushParagraph("p-final");
+  flushList("l-final");
+
+  return <div className="medirag-response-content">{elements}</div>;
+}
 
 export default function ChatPage() {
 
@@ -218,7 +279,7 @@ export default function ChatPage() {
         <div className="medirag-chat-heading">
 
           <div className="medirag-chat-brand-icon">
-            ✦
+            <Sparkles size={20} strokeWidth={1.8} />
           </div>
 
           <div>
@@ -245,7 +306,8 @@ export default function ChatPage() {
             disabled={loading}
             onClick={startNewChat}
           >
-            + New Chat
+            <Plus size={15} />
+            New Chat
           </button>
 
         </div>
@@ -264,7 +326,7 @@ export default function ChatPage() {
             onClick={() => void loadDocuments(true)}
             aria-label="Refresh knowledge base"
           >
-            ↻
+            <RefreshCw size={14} />
           </button>
 
         </div>
@@ -327,7 +389,8 @@ export default function ChatPage() {
           type="button"
           disabled={loading}
         >
-          📚 Ask Documents
+          <BookOpen size={15} />
+          Ask Documents
         </button>
 
         <button
@@ -338,7 +401,8 @@ export default function ChatPage() {
           type="button"
           disabled={loading}
         >
-          ✨ General AI
+          <Sparkles size={15} />
+          General AI
         </button>
 
       </div>
@@ -378,7 +442,7 @@ export default function ChatPage() {
           <div className="medirag-chat-welcome">
 
             <div className="medirag-chat-avatar">
-              ✦
+              <Sparkles size={26} strokeWidth={1.6} />
             </div>
 
             <h2>Welcome to MediRAG</h2>
@@ -477,7 +541,9 @@ export default function ChatPage() {
                 (message.error ? " error" : "")
               }
             >
-              {message.content}
+              {message.role === "assistant"
+                ? <AssistantText content={message.content} />
+                : message.content}
             </div>
 
             {message.sources &&
@@ -496,7 +562,8 @@ export default function ChatPage() {
                     >
 
                       <span>
-                        📄 {source.fileName}
+                        <FileText size={14} />
+                        {source.fileName}
                       </span>
 
                       <small>
@@ -612,7 +679,7 @@ export default function ChatPage() {
             }
             aria-label="Send message"
           >
-            ➤
+            <ArrowUp size={18} strokeWidth={2.2} />
           </button>
 
         </div>
