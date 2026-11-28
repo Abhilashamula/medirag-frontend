@@ -223,7 +223,9 @@ export default function DocumentsPage() {
       busyIds.includes(document.id) ||
       (
         document.processingStatus !== "FAILED" &&
-        document.processingStatus !== "QUEUED"
+        document.processingStatus !== "QUEUED" &&
+        document.processingStatus !== "READY" &&
+        document.processingStatus !== "CANCELLED"
       )
     ) {
       return;
@@ -251,6 +253,28 @@ export default function DocumentsPage() {
 
     } finally {
 
+      finishAction(document.id);
+    }
+  };
+
+  const handleCancel = async (
+    document: Document
+  ) => {
+    if (
+      !isDocumentProcessing(document) ||
+      busyIds.includes(document.id)
+    ) {
+      return;
+    }
+
+    startAction(document.id);
+    try {
+      await documentService.cancelDocumentProcessing(document.id);
+      setActionMessage(`Processing cancelled for ${document.fileName}.`);
+      await loadDocuments(true);
+    } catch (err) {
+      setActionError(getErrorMessage(err, "Cancel failed."));
+    } finally {
       finishAction(document.id);
     }
   };
@@ -495,6 +519,7 @@ export default function DocumentsPage() {
         onDelete={handleDelete}
         onDownload={handleDownload}
         onRetry={handleRetry}
+        onCancel={handleCancel}
         busyIds={busyIds}
       />
 

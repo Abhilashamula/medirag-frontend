@@ -16,6 +16,7 @@ interface Props {
   onDelete: (document: Document) => void;
   onDownload: (document: Document) => void;
   onRetry: (document: Document) => void;
+  onCancel: (document: Document) => void;
 
   busyIds: number[];
 }
@@ -53,6 +54,7 @@ export default function DocumentList({
   onDelete,
   onDownload,
   onRetry,
+  onCancel,
   busyIds,
 }: Props) {
 
@@ -119,6 +121,10 @@ export default function DocumentList({
 
                 const queued =
                   document.processingStatus === "QUEUED";
+                const cancelled =
+                  document.processingStatus === "CANCELLED";
+                const ready =
+                  document.processingStatus === "READY";
 
                 return (
 
@@ -233,7 +239,7 @@ export default function DocumentList({
                           Download
                         </button>
 
-                        {(failed || queued) && (
+                        {(failed || queued || cancelled || ready) && (
 
                           <button
                             type="button"
@@ -245,6 +251,17 @@ export default function DocumentList({
                             {busy ? "Please wait..." : "Retry"}
                           </button>
 
+                        )}
+
+                        {processing && (
+                          <button
+                            type="button"
+                            className="secondary"
+                            disabled={busy}
+                            onClick={() => onCancel(document)}
+                          >
+                            Cancel
+                          </button>
                         )}
 
                         <button

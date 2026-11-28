@@ -70,6 +70,8 @@ export default function ChatPage() {
   const nextId = useRef(1);
 
   const sendingRef = useRef(false);
+  const [sessionId, setSessionId] =
+    useState<number | null>(null);
 
   const documentsAvailable =
     initialized &&
@@ -98,6 +100,7 @@ export default function ChatPage() {
 
     setMessages([]);
     setQuestion("");
+    setSessionId(null);
     nextId.current = 1;
   }
 
@@ -139,8 +142,13 @@ export default function ChatPage() {
 
       const result = await sendChatMessage(
         value,
-        currentMode
+        currentMode,
+        sessionId
       );
+
+      if (result.sessionId != null) {
+        setSessionId(result.sessionId);
+      }
 
       setMessages((previous) => [
 

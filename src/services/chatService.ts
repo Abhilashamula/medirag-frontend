@@ -21,11 +21,14 @@ export interface ChatResult {
   answer: string;
   sources: ChatSource[];
   grounded: boolean;
+  sessionId: number | null;
 }
 
 export async function sendChatMessage(
   question: string,
-  mode: ChatMode
+  mode: ChatMode,
+  sessionId?: number | null,
+  documentIds?: number[]
 ): Promise<ChatResult> {
   const endpoint =
     mode === "documents"
@@ -34,7 +37,7 @@ export async function sendChatMessage(
 
   const response = await axios.post(
     `${API_BASE_URL}${endpoint}`,
-    { question },
+    { question, sessionId, documentIds },
     { timeout: 120000 }
   );
 
@@ -42,5 +45,6 @@ export async function sendChatMessage(
     answer: response.data.answer,
     sources: response.data.sources ?? [],
     grounded: response.data.grounded ?? false,
+    sessionId: response.data.sessionId ?? null,
   };
 }
