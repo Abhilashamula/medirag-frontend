@@ -179,6 +179,19 @@ export default function DocumentList({
                         status={document.processingStatus}
                       />
 
+                      {processing && (
+                        <div
+                          className="document-progress"
+                          aria-label={`Processing progress ${document.progressPercent ?? 0}%`}
+                        >
+                          <span
+                            style={{
+                              width: `${document.progressPercent ?? 0}%`,
+                            }}
+                          />
+                        </div>
+                      )}
+
                       {failed &&
                         document.processingError && (
 

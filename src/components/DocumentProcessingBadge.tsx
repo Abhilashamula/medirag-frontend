@@ -14,6 +14,24 @@ const statusConfig = {
     className: "queued",
     icon: "◷",
   },
+  EXTRACTING: {
+    label: "Extracting",
+    description: "Extracting document content",
+    className: "indexing",
+    icon: "",
+  },
+  OCR_PROCESSING: {
+    label: "OCR",
+    description: "Recognizing text and layouts",
+    className: "embedding",
+    icon: "",
+  },
+  STRUCTURING: {
+    label: "Structuring",
+    description: "Building sections, tables and blocks",
+    className: "indexing",
+    icon: "",
+  },
 
   INDEXING: {
     label: "Indexing",
@@ -42,6 +60,12 @@ const statusConfig = {
     className: "failed",
     icon: "!",
   },
+  CANCELLED: {
+    label: "Cancelled",
+    description: "Processing was cancelled",
+    className: "failed",
+    icon: "!",
+  },
 } as const;
 
 export default function DocumentProcessingBadge({
@@ -61,6 +85,10 @@ export default function DocumentProcessingBadge({
   }
 
   const isProcessing =
+    status === "QUEUED" ||
+    status === "EXTRACTING" ||
+    status === "OCR_PROCESSING" ||
+    status === "STRUCTURING" ||
     status === "INDEXING" ||
     status === "EMBEDDING";
 

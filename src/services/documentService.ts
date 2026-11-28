@@ -80,6 +80,16 @@ export const documentService = {
     return response.data;
   },
 
+  cancelDocumentProcessing: async (
+    id: number
+  ): Promise<{ documentId: number; message: string }> => {
+    const response = await apiClient.post<{
+      documentId: number;
+      message: string;
+    }>(`/documents/${id}/cancel`);
+    return response.data;
+  },
+
   // Parse document
   parseDocument: async (
     id: number

@@ -10,6 +10,7 @@ export interface Document {
   processingStatus: DocumentProcessingStatus;
   processingError: string | null;
   processedAt: string | null;
+  progressPercent: number;
 }
 
 
@@ -69,7 +70,11 @@ export interface StructuredDocumentResponse {
 
 export type DocumentProcessingStatus =
   | "QUEUED"
+  | "EXTRACTING"
+  | "OCR_PROCESSING"
+  | "STRUCTURING"
   | "INDEXING"
   | "EMBEDDING"
   | "READY"
-  | "FAILED";
+  | "FAILED"
+  | "CANCELLED";

@@ -423,6 +423,18 @@ export default function DocumentsPage() {
               Queued
             </option>
 
+            <option value="EXTRACTING">
+              Extracting
+            </option>
+
+            <option value="OCR_PROCESSING">
+              OCR Processing
+            </option>
+
+            <option value="STRUCTURING">
+              Structuring
+            </option>
+
             <option value="INDEXING">
               Indexing
             </option>

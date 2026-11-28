@@ -15,6 +15,9 @@ export function isDocumentProcessing(
 ): boolean {
   return (
     document.processingStatus === "QUEUED" ||
+    document.processingStatus === "EXTRACTING" ||
+    document.processingStatus === "OCR_PROCESSING" ||
+    document.processingStatus === "STRUCTURING" ||
     document.processingStatus === "INDEXING" ||
     document.processingStatus === "EMBEDDING"
   );
